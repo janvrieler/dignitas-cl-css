@@ -1,0 +1,77 @@
+/* Step 1: Declare the layer order.
+   The LAST layer in this list wins when specificity is equal.
+   Try swapping the order and see what changes! */
+@layer base, components, overrides;
+
+/* ─── base ────────────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f0f0f5;
+    color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1rem;
+    gap: 2rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .btn {
+    /* base layer: lowest priority */
+    background-color: steelblue;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1.4rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+}
+
+/* ─── components ──────────────────────────────────────────────────────────── */
+@layer components {
+  .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+  }
+
+  .btn {
+    /* components layer: overrides base */
+    background-color: mediumpurple;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover {
+    opacity: 0.85;
+  }
+}
+
+/* ─── overrides ───────────────────────────────────────────────────────────── */
+@layer overrides {
+  .btn {
+    /* overrides layer: currently wins — try changing the layer order! */
+    background-color: mediumseagreen;
+  }
+}

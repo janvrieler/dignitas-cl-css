@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 02 - Box Model</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="card">
+        <h1>Chapter 02 - Box Model</h1>
+        <p>
+          Speel met dezelfde waarden voor <code>width</code>, <code>height</code>,
+          <code>padding</code> en <code>border</code> en vergelijk direct het verschil
+          tussen <code>content-box</code> en <code>border-box</code>.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Playground</h2>
+        <div class="controls">
+          <label>
+            Breedte
+            <input id="width-input" type="range" min="120" max="360" value="220" />
+            <span id="width-value">220px</span>
+          </label>
+          <label>
+            Hoogte
+            <input id="height-input" type="range" min="80" max="220" value="140" />
+            <span id="height-value">140px</span>
+          </label>
+          <label>
+            Padding
+            <input id="padding-input" type="range" min="0" max="60" value="20" />
+            <span id="padding-value">20px</span>
+          </label>
+          <label>
+            Border
+            <input id="border-input" type="range" min="0" max="20" value="8" />
+            <span id="border-value">8px</span>
+          </label>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="box-panel">
+            <h3>content-box</h3>
+            <div class="demo-stage">
+              <div class="demo-box content-box"><span>content</span></div>
+            </div>
+            <p class="metrics" id="metrics-content"></p>
+          </article>
+
+          <article class="box-panel">
+            <h3>border-box</h3>
+            <div class="demo-stage">
+              <div class="demo-box border-box"><span>content</span></div>
+            </div>
+            <p class="metrics" id="metrics-border"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

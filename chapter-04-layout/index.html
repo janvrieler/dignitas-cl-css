@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 04 - Layout</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="card intro">
+        <p class="kicker">Chapter 04</p>
+        <h1>Layout Playground</h1>
+        <p>
+          In dit hoofdstuk experimenteer je met Flexbox en Grid. Pas de CSS aan
+          en zie direct wat er gebeurt met de layout.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Oefening 1 - Flex toolbar</h2>
+        <p>Maak van <code>.toolbar</code> een flex-container met logo links en knoppen rechts.</p>
+        <div class="toolbar">
+          <div class="logo">CSS·DD</div>
+          <button class="btn">Save</button>
+          <button class="btn">Share</button>
+          <button class="btn primary">Publish</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 2 - flex grow / shrink / basis</h2>
+        <p>Geef de kaarten verschillende <code>flex</code>-waarden en verklein het venster.</p>
+        <div class="flex-row">
+          <div class="flex-card a">A</div>
+          <div class="flex-card b">B</div>
+          <div class="flex-card c">C</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 3 - Grid app-shell</h2>
+        <p>Bouw header / sidebar / main / footer met named grid areas.</p>
+        <div class="app-shell">
+          <div class="shell header">header</div>
+          <div class="shell sidebar">sidebar</div>
+          <div class="shell main">main content</div>
+          <div class="shell footer">footer</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 4 - Responsive cards</h2>
+        <p>Met <code>auto-fit</code> en <code>minmax()</code> past de grid zich vanzelf aan.</p>
+        <div class="card-grid">
+          <div class="product">Product 1</div>
+          <div class="product">Product 2</div>
+          <div class="product">Product 3</div>
+          <div class="product">Product 4</div>
+          <div class="product">Product 5</div>
+          <div class="product">Product 6</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 5 - Centreren</h2>
+        <p>Vergelijk centreren met flex en met grid.</p>
+        <div class="center-row">
+          <div class="center-flex">flex</div>
+          <div class="center-grid">grid</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

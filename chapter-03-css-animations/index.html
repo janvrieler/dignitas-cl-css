@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 03 - CSS Animations</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="card intro">
+        <p class="kicker">Chapter 03</p>
+        <h1>CSS Animations Playground</h1>
+        <p>
+          In deze chapter experimenteer je met keyframes, timing functions,
+          animation shorthand en play states. Pas de CSS aan en vergelijk direct het resultaat.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Oefening 1 - Keyframes basis</h2>
+        <p>Pas de beweging van de orb aan via <code>@keyframes floatUpDown</code>.</p>
+        <div class="stage stage-single">
+          <div class="orb orb-float">ORB</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 2 - Timing functions</h2>
+        <p>Vergelijk drie bewegingscurves. Verander timing in <code>style.css</code>.</p>
+        <div class="stage stage-row">
+          <div class="mover linear">linear</div>
+          <div class="mover ease">ease</div>
+          <div class="mover custom">custom</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 3 - Fill mode en direction</h2>
+        <p>Experimenteer met fill modes en direction op de pulse tile.</p>
+        <div class="stage stage-single">
+          <div class="tile pulse-tile">PULSE TILE</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Oefening 4 - Meerdere animaties</h2>
+        <p>Combineer twee animaties op dezelfde badge en stem ritme af.</p>
+        <div class="stage stage-single">
+          <div class="badge combo-badge">99+</div>
+        </div>
+      </section>
+
+      <section class="card controls-card">
+        <h2>Oefening 5 - Play state</h2>
+        <p>Gebruik de knop om alle demo-animaties te pauzeren of hervatten.</p>
+        <button id="toggle-play" class="btn">Pause / Resume</button>
+        <p id="play-state-label">Status: running</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

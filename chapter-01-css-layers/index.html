@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Layers – Oefeningen</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <h1>Chapter 01 – CSS Layers</h1>
+
+    <!-- The element you will be styling throughout the exercises -->
+    <div class="card">
+      <p>
+        De kleur van deze knop wordt bepaald door de <strong>volgorde van de layers</strong>
+        in <code>style.css</code>, niet door specificity.
+      </p>
+      <button class="btn">Klik mij</button>
+    </div>
+
+    <!-- Layer debugger: shows which layer properties are active -->
+    <div class="card">
+      <h2 style="margin: 0 0 1rem; font-size: 1rem;">Actieve layer-volgorde</h2>
+      <p style="font-size: 0.85rem; color: #555; margin: 0 0 1rem;">
+        Open de browser DevTools → Elements → Styles om te zien welke
+        <code>@layer</code>-regels worden overschreven (doorgestreept).
+      </p>
+      <ol id="layer-list" style="margin: 0; padding-left: 1.2rem; font-family: monospace; font-size: 0.9rem; line-height: 1.8;">
+        <li>base</li>
+        <li>components</li>
+        <li>overrides</li>
+      </ol>
+      <p style="font-size: 0.8rem; color: #888; margin: 1rem 0 0;">
+        ↑ Laatste in de lijst = hoogste prioriteit (bij gelijke specificity)
+      </p>
+    </div>
+
+  </body>
+</html>

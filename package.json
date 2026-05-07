@@ -1,0 +1,12 @@
+{
+  "name": "css-deep-dive",
+  "private": true,
+  "scripts": {
+    "serve": "npx live-server --port=3000 --watch=.",
+    "serve:ch01": "npx live-server chapter-01-css-layers --port=3001",
+    "serve:ch02": "npx live-server chapter-02-box-model --port=3002",
+    "serve:ch03": "npx live-server chapter-03-css-animations --port=3003",
+    "serve:ch04": "npx live-server chapter-04-layout --port=3004",
+    "slides": "cd slides && npm run dev"
+  }
+}
