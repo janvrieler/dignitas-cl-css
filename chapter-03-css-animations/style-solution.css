@@ -1,0 +1,330 @@
+/* =============================================================================
+   Chapter 03 — CSS Animations — SOLUTION SHEET
+   -----------------------------------------------------------------------------
+   Deze sheet bevat een werkende oplossing voor elke oefening. Lees de
+   uitleg-blokken om te begrijpen WAAROM een aanpassing werkt — niet
+   alleen WAT er aangepast werd.
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 1 — Je eerste keyframes
+   -----------------------------------------------------------------------------
+   Opdracht:
+     1. Pas @keyframes floatUpDown aan
+     2. Voeg lichte rotatie toe
+     3. Verander duur naar 2.2s
+*/
+
+.orb-float {
+  animation: floatUpDown 2.2s ease-in-out infinite;
+}
+
+@keyframes floatUpDown {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-24px) rotate(8deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/*
+   Uitleg:
+   • Je combineert translateY EN rotate in één transform omdat een element
+     maar één `transform`-property tegelijk kan hebben. De waarden binnen
+     transform tellen op.
+   • Een langere duur (2.2s ipv 1.6s) maakt de animatie rustiger en daarmee
+     leesbaarder — je oog heeft tijd om de beweging te volgen. Te lang
+     (>4s) voelt traag en haalt aandacht weg van de inhoud.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 2 — Timing functions vergelijken
+   -----------------------------------------------------------------------------
+   Drie blokken, drie curves. De `linear` en `ease-in-out` waren al ingesteld;
+   `.custom` krijgt een uitgesproken eigen cubic-bezier.
+*/
+
+.linear {
+  background: #ff7a59;
+  animation: glide 2.1s linear infinite alternate;
+}
+
+.ease {
+  background: #5e8bff;
+  animation: glide 2.1s ease-in-out infinite alternate;
+}
+
+.custom {
+  background: #17b890;
+  /* Snelle start, sterk afremmen aan het eind — voelt "elastisch". */
+  animation: glide 2.1s cubic-bezier(0.2, 0.9, 0.1, 1.1) infinite alternate;
+}
+
+/*
+   Uitleg:
+   • `linear` voelt mechanisch — geen versnelling of vertraging.
+   • `ease-in-out` is "natuurlijk": de beweging start traag, gaat snel
+     door het midden en remt af. Voor UI-feedback (knoppen, modals) is
+     dit meestal de juiste keuze.
+   • Een eigen cubic-bezier laat je accenten zetten. De vierde waarde >1
+     zorgt voor een lichte overshoot — leuk voor speelse momenten, maar
+     vermijd in serieuze interfaces.
+
+   Antwoord op de vraag:
+     `ease-in-out` voelt het meest natuurlijk voor UI-feedback omdat het
+     de versnellingscurve van fysieke objecten benadert.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 3 — Fill mode en direction
+   -----------------------------------------------------------------------------
+*/
+
+.pulse-tile {
+  animation-name: pulseGrow;
+  animation-duration: 1.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate; /* heen-en-weer i.p.v. terugklap */
+  animation-fill-mode: both;      /* eindstaat blijft staan na afloop */
+}
+
+/*
+   Uitleg:
+   • `alternate` laat de animatie heen EN terug spelen. Zonder alternate
+     "klapt" hij terug naar 0% bij elke iteratie — dat ziet er hard uit.
+   • `forwards` houdt de eindstaat (100%) vast nadat de animatie klaar is.
+     `both` doet hetzelfde én past 0% toe vóórdat de animatie start —
+     veiliger als je delays gebruikt.
+   • Met `iteration-count: 1` zie je dit duidelijk: de tile groeit één
+     keer en blijft dankzij `fill-mode: forwards/both` op 1.08 staan
+     in plaats van terug te springen.
+
+   Antwoord op de vraag:
+     `forwards` is handig wanneer een animatie een eindstaat moet vasthouden,
+     bijvoorbeeld een notificatie die in beeld glijdt en daar moet blijven.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 4 — Meerdere animaties combineren
+   -----------------------------------------------------------------------------
+   Twee animaties op één element, gescheiden door een komma.
+*/
+
+.combo-badge {
+  /* glowPulse trekt aandacht (sterk), drift ondersteunt (subtiel). */
+  animation:
+    glowPulse 1.3s ease-in-out infinite,
+    drift 3.2s ease-in-out infinite alternate;
+}
+
+/*
+   Uitleg:
+   • In de animation-shorthand kun je meerdere animaties opsommen, gescheiden
+     door komma's. Elke animatie heeft zijn eigen duur en timing.
+   • Door `glowPulse` snel te houden (1.3s) en `drift` traag (3.2s) ontstaat
+     een natuurlijk ritme: de glow tikt snel, de beweging dwaalt rustig.
+     Zelfde duur voor beide voelt mechanisch.
+
+   Antwoord op de vraag:
+     `glowPulse` trekt aandacht (helderheid + maat verandert), `drift`
+     ondersteunt subtiel. Een goede combinatie heeft altijd één primaire
+     en één secundaire beweging.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 5 — Pauzeren en hervatten
+   -----------------------------------------------------------------------------
+   Geen CSS-aanpassing nodig — de bestaande regel werkt al:
+*/
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
+/*
+   Uitleg:
+   • `animation-play-state` heeft maar twee waarden: `running` en `paused`.
+   • De toggle in script.js zet/verwijdert de class `.paused` op `.page`,
+     waarna deze regel via de descendant-selector alle animaties bevriest.
+   • !important is hier verdedigbaar omdat de pauzeerstaat een gebruikers-
+     voorkeur is die altijd moet winnen van eventuele andere animation-
+     play-state regels.
+
+   Antwoord op de vraag:
+     Pauzeren is verstandig wanneer animaties storen tijdens een drukke
+     taak (formulier invullen, lezen), of bij prefers-reduced-motion.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 6 — Animaties aanpassen in DevTools
+   -----------------------------------------------------------------------------
+   Geen CSS-oplossing — dit is een observatie-oefening. De waarden die je
+   in DevTools live aanpast worden niet bewaard. Wat je leert:
+     • Bij `floatUpDown` zie je op 25% snelheid duidelijk dat de beweging
+       traag start, halverwege snelheid pakt en weer afremt — dat is
+       `ease-in-out` in actie.
+     • De curve-editor laat zien dat `cubic-bezier` gewoon vier knoppunten
+       op een Bézier-curve zijn. Zelf experimenteren leert meer dan getallen
+       proberen te lezen.
+
+   Antwoord op de vraag:
+     Je neemt typisch alleen DUUR en TIMING-aanpassingen over (effect blijft
+     gelijk, voelt beter). Snelheidsschaal en tijdlijn-scrubber gebruik
+     je puur om een animatie te BEGRIJPEN, niet om hem te wijzigen.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Bonusopdracht — Geanimeerde gradient WordArt
+   -----------------------------------------------------------------------------
+   Voorbeeldoplossing voor de WordArt-knop. Voeg in index.html toe:
+
+     <section class="card wordart-demo">
+       <button class="wordart-button">
+         <span class="wordart-text">Hover mij!</span>
+       </button>
+     </section>
+*/
+
+/* Voorkom dat de wobble (scale + rotate) een horizontale scrollbar
+   triggert. We knippen overflow op body af en reserveren altijd ruimte
+   voor de verticale scrollbar zodat de layout niet verschuift. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  overflow-x: clip;
+}
+
+.wordart-demo {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  /* Containment: de animatie mag visueel wel groter worden, maar niet
+     buiten deze sectie tekenen. */
+  overflow: clip;
+}
+
+.wordart-button {
+  border: 2px solid #1e2237;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 1.5rem 3rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(30, 34, 55, 0.18);
+}
+
+.wordart-text {
+  display: inline-block;
+  font-family: "Impact", "Arial Black", sans-serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  transform: skewX(-10deg);
+
+  /* 1. Volledige regenboog-gradient (zeven kleuren) als achtergrond */
+  background: linear-gradient(
+    90deg,
+    #ff0000 0%,
+    #ff8a00 14%,
+    #ffd400 28%,
+    #2bd62b 42%,
+    #00b4ff 56%,
+    #6a3df5 70%,
+    #ff00aa 84%,
+    #ff0000 100%
+  );
+
+  /* 2. Achtergrond flink groter zodat de regenboog ver kan rollen */
+  background-size: 600% 100%;
+  background-position: 0% 50%;
+
+  /* 3. Achtergrond afsnijden op de letters en tekst transparant maken */
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  /* 4. WordArt-look: dikke contour + harde slagschaduw */
+  -webkit-text-stroke: 2px #1e2237;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+/* 5. Animatie START bij hover: gradient rolt + tekst wiebelt en pulseert. */
+.wordart-button:hover .wordart-text {
+  animation:
+    wordartShift 8s linear infinite,
+    wordartWobble 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes wordartShift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 600% 50%;
+  }
+}
+
+@keyframes wordartWobble {
+  from {
+    transform: skewX(-10deg) rotate(-2deg) scale(1);
+  }
+  to {
+    transform: skewX(-10deg) rotate(2deg) scale(1.06);
+  }
+}
+
+/*
+   Uitleg:
+   • `background-clip: text` zegt: "knip de achtergrond af op de vorm van
+     de tekst". Maar de tekstkleur staat dan nog vóór de achtergrond, dus
+     je moet `color: transparent` zetten om de gradient zichtbaar te maken.
+     Webkit heeft een eigen variant (`-webkit-text-fill-color`) die je
+     voor de zekerheid meeneemt.
+   • `background-size: 300%` maakt de gradient drie keer zo breed als het
+     element. Pas dán is er ruimte om `background-position` te animeren.
+     Bij 100% kan de positie niet "schuiven" — er is niets om te verschuiven.
+   • De gradient herhaalt aan beide uiteinden dezelfde kleur (`#ff00aa`),
+     zodat het lussen naadloos is.
+   • De animatie staat alléén onder `.wordart-button:hover .wordart-text`,
+     dus zonder hover beweegt er niets — precies wat de opdracht vraagt.
+
+   Antwoorden op de vragen:
+     • `color: transparent` is nodig omdat anders de standaard tekstkleur
+       de afgeknipte gradient ondoorzichtig overschildert.
+     • Bij `background-size: 100% 100%` past de gradient precies in de
+       tekst en is `background-position` veranderen visueel een no-op.
+       Een grotere size geeft "ruimte om te bewegen".
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Reduced motion — altijd respecteren
+   -----------------------------------------------------------------------------
+   Ook nu de bonusopdracht is veranderd, hoort dit blok in elke productie-
+   stylesheet thuis. Gebruikers met deze instelling willen geen knipper-
+   en-glij-feest.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-float,
+  .mover,
+  .pulse-tile,
+  .combo-badge,
+  .wordart-button:hover .wordart-text {
+    animation: none !important;
+  }
+}

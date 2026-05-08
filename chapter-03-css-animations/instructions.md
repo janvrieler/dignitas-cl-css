@@ -94,13 +94,29 @@ Open DevTools en zoek het **Animations**-paneel:
 
 ---
 
-## Bonusopdracht - Respecteer reduced motion
+## Bonusopdracht - Geanimeerde gradient WordArt
 
-In `style.css` staat onderaan een `@media (prefers-reduced-motion: reduce)` blok.
+Bouw een knop die bij hover een felgekleurde **WordArt-stijl** tekst onthult met een bewegend gradient. Denk aan jaren '90 PowerPoint: schreeuwerige kleuren, dikke letters, en beweging die niet te missen is.
 
-1. Breid dit blok uit zodat animaties volledig stoppen.
-2. Zorg dat de layout nog steeds duidelijk blijft zonder animatie.
+1. Voeg onderaan `index.html` een nieuwe sectie toe met een knop, bijvoorbeeld:
+   ```html
+   <section class="wordart-demo">
+     <button class="wordart-button">
+       <span class="wordart-text">Hover mij!</span>
+     </button>
+   </section>
+   ```
+2. Geef `.wordart-text` een gradient achtergrond met minstens vier knallende kleuren (bijv. magenta, geel, cyaan, lime) via `background: linear-gradient(...)`.
+3. Maak de gradient zichtbaar als tekst met:
+   - `background-clip: text;`
+   - `-webkit-background-clip: text;`
+   - `color: transparent;`
+4. Vergroot de `background-size` (bijv. `300% 300%`) zodat er ruimte is om de gradient te bewegen.
+5. Schrijf een `@keyframes wordartShift` die de `background-position` laat verschuiven van `0% 50%` naar `100% 50%` en weer terug.
+6. Start de animatie pas **bij hover** op de knop — dus via `.wordart-button:hover .wordart-text`.
+7. Maak het echt WordArt-waardig: dikke schreefloze letters, een stevige `text-shadow` of `-webkit-text-stroke`, en eventueel een lichte `transform: skew(...)` of `letter-spacing`.
 
-**Vraag:**
+**Vragen:**
 
-- Welke onderdelen van de interface moeten ook zonder beweging begrijpelijk zijn?
+- Waarom heb je `color: transparent` nodig in combinatie met `background-clip: text`?
+- Wat gebeurt er als je `background-size` op `100% 100%` laat staan? Waarom is een grotere waarde nodig voor de animatie?

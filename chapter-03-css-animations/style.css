@@ -252,6 +252,21 @@ h2 {
   }
 }
 
+/* BONUS: maak hier een WordArt-knop van. Startpunt = saaie knop. */
+.wordart-button {
+  border: 1px solid #999;
+  background: #e0e0e0;
+  color: #333;
+  padding: 0.6rem 1.2rem;
+  font: 1rem system-ui, sans-serif;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.wordart-text {
+  /* nog niets bijzonders — voeg gradient, clip en animatie toe */
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orb-float,
   .mover,

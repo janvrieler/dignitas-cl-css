@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chapter 03 - CSS Animations</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="../solution-toggle.js" defer></script>
   </head>
   <body>
     <main class="page">
@@ -56,6 +57,20 @@
         <p>Gebruik de knop om alle demo-animaties te pauzeren of hervatten.</p>
         <button id="toggle-play" class="btn">Pause / Resume</button>
         <p id="play-state-label">Status: running</p>
+      </section>
+
+      <section class="card wordart-demo">
+        <h2>Bonus - WordArt gradient hover</h2>
+        <p>
+          Maak van deze saaie knop een knallende WordArt-knop met een
+          bewegende gradient bij hover. Pas <code>.wordart-button</code>
+          en <code>.wordart-text</code> aan in <code>style.css</code>.
+        </p>
+        <div class="stage stage-single">
+          <button class="wordart-button">
+            <span class="wordart-text">Hover mij!</span>
+          </button>
+        </div>
       </section>
     </main>
 

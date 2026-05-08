@@ -1,0 +1,120 @@
+/* =============================================================================
+   Chapter 02 — Box Model — SOLUTION SHEET
+   -----------------------------------------------------------------------------
+   De oefeningen in dit hoofdstuk draaien om OBSERVEREN met de sliders, niet
+   om CSS schrijven. Toch geeft deze sheet de "uitkomsten" en de redenering
+   die je in de playground zou moeten zien — plus een paar toonaangevende
+   regels die laten zien hoe `box-sizing` zelf werkt.
+
+   Kernregel:
+     • content-box  → width/height = ALLEEN de content. Padding en border
+                      komen er bovenop. Totale breedte = width + padding*2 + border*2.
+     • border-box   → width/height = de zichtbare doos. Padding en border
+                      eten van de content af. Totale breedte = width.
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   Demonstratieblok — laat het verschil expliciet zien
+   -----------------------------------------------------------------------------
+   Plaats deze regels naast elkaar en je ziet exact wat er bij elke
+   slider-combinatie gebeurt.
+*/
+
+.demo-box.content-box {
+  /* width=220 + padding=20*2 + border=8*2 = 276px totale breedte */
+  box-sizing: content-box;
+  width: 220px;
+  height: 140px;
+  padding: 20px;
+  border: 8px solid currentColor;
+}
+
+.demo-box.border-box {
+  /* width=220 = de hele zichtbare doos. Content = 220 - 20*2 - 8*2 = 164px */
+  box-sizing: border-box;
+  width: 220px;
+  height: 140px;
+  padding: 20px;
+  border: 8px solid currentColor;
+}
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 1 — Basisvergelijking
+   -----------------------------------------------------------------------------
+   Slider-instellingen: width=220, height=140, padding=20, border=8.
+
+   Verwachte uitkomst:
+     • content-box → totaal = 220 + 40 + 16 = 276 × 196
+     • border-box  → totaal = 220 × 140 (content krimpt naar 164 × 84)
+
+   Antwoorden op de vragen:
+     • `border-box` houdt de totale grootte gelijk aan de ingestelde
+       width/height.
+     • `content-box` wordt groter zodra je padding of border toevoegt,
+       omdat die ERBIJ komen.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 2 — Alleen padding veranderen
+   -----------------------------------------------------------------------------
+   Padding +10 betekent +20 op beide assen (links/rechts of boven/onder).
+
+   Verwachte uitkomst:
+     • content-box → TOTAL groeit met +20 per +10 padding. CONTENT blijft
+       gelijk (= width).
+     • border-box  → TOTAL blijft gelijk. CONTENT krimpt met -20 per
+       +10 padding.
+
+   Antwoord: bij content-box verandert TOTAL het snelst, bij border-box
+   verandert CONTENT het snelst.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 3 — Alleen border veranderen
+   -----------------------------------------------------------------------------
+   Border van 8 → 20 betekent +24 totaal (links + rechts).
+
+   Verwachte uitkomst:
+     • content-box → TOTAL = 220 + 40 + 40 = 300 (groeit met +24).
+     • border-box  → TOTAL blijft 220. CONTENT krimpt naar 220 - 40 - 40 = 140.
+
+   Antwoord: bij border-box wordt de border "uit de content geknipt",
+   omdat de buitengrens vast is. Hoe dikker de border, hoe minder ruimte
+   overblijft voor de inhoud.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 4 — Eigen scenario
+   -----------------------------------------------------------------------------
+   Voorbeeldscenario waarin het verschil maximaal opvalt:
+     width=160, height=100, padding=40, border=20
+
+     • content-box → TOTAL = 160 + 80 + 40 = 280 × 220
+     • border-box  → TOTAL = 160 × 100. CONTENT = 40 × 20
+
+   Wanneer kies je wat?
+     • content-box: zelden bewust; soms bij print-stijlen of legacy-code
+       waar exacte content-afmetingen nodig zijn.
+     • border-box: bijna altijd in moderne layouts. Het is voorspelbaar,
+       speelt netjes mee met grids/flex en met `width: 100%`.
+
+   Daarom staat in vrijwel elke moderne reset:
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+   Tip die in de instructies stond: in DevTools → tab "Computed" zie je
+   het kleurrijke box-model diagram. Dat toont content / padding / border /
+   margin met exacte pixelwaarden — handig om bovenstaande sommetjes te
+   verifiëren in plaats van uit te rekenen.
+*/

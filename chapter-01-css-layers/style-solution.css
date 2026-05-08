@@ -1,0 +1,180 @@
+/* =============================================================================
+   Chapter 01 — CSS Layers — SOLUTION SHEET
+   -----------------------------------------------------------------------------
+   Deze stylesheet hoort NIET in `index.html` ingeladen te worden tijdens het
+   maken van de oefeningen. Hij bestaat als referentie: lees de oplossingen,
+   vergelijk ze met je eigen `style.css`, en gebruik ze om uit te leggen
+   waarom een bepaalde layer wint.
+
+   Kernregel die in álle oplossingen terugkomt:
+     • Tussen layers: de LAATSTE layer in de @layer-volgorde wint.
+     • CSS BUITEN een layer wint van CSS BINNEN een layer.
+     • Bij !important keert de layer-volgorde om: de EERSTE layer wint.
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 1 — Verander de volgorde van layers
+   -----------------------------------------------------------------------------
+   Opdracht: verwissel `components` en `overrides`.
+
+   Oplossing: vervang de regel bovenaan `style.css` door:
+*/
+@layer base, overrides, components;
+
+/*
+   Uitleg:
+   • In de oorspronkelijke volgorde (`base, components, overrides`) won
+     `overrides` en kreeg de knop kleur `mediumseagreen`.
+   • Door `components` als laatste te zetten, wint `components` en krijgt
+     de knop kleur `mediumpurple`.
+   • Specificity speelt geen rol — beide selectors zijn `.btn`. Layers
+     beslissen.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 2 — Voeg een nieuwe layer toe
+   -----------------------------------------------------------------------------
+   Opdracht: voeg `theme` ná `overrides` toe en geef de knop `tomato`.
+
+   Oplossing:
+*/
+@layer base, components, overrides, theme;
+
+@layer theme {
+  .btn {
+    background-color: tomato;
+    color: white;
+  }
+}
+
+/*
+   Uitleg:
+   • Omdat `theme` als LAATSTE in de volgorde staat, wint deze layer.
+     De knop wordt `tomato`.
+   • Verplaats je `theme` naar het begin (`theme, base, components, overrides`)
+     dan verliest hij van iedereen — de knop wordt weer `mediumseagreen`.
+   • Dit is precies waarom je layers gebruikt: voorspelbare prioriteit
+     zonder gevecht met specificity of !important.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 3 — Styles buiten een layer
+   -----------------------------------------------------------------------------
+   Opdracht: voeg een `.btn { background-color: gold; }` regel BUITEN alle
+   layers toe. Wat gebeurt er als je hem boven of onder de @layer-regel zet?
+
+   Oplossing:
+*/
+.btn {
+  background-color: gold;
+  color: black;
+}
+
+/*
+   Uitleg:
+   • Unlayered CSS (CSS buiten elke @layer) heeft ALTIJD voorrang op
+     gelayered CSS — ongeacht waar je het in het bestand zet.
+   • De knop wordt dus `gold`, of de regel nu boven of onder de
+     @layer-volgorderegel staat.
+   • Conclusie: layers vormen een aparte cascade-laag onder de "gewone"
+     CSS. Plek in het bestand maakt voor unlayered styles geen verschil
+     ten opzichte van de layer-cascade.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 4 — !important en layers
+   -----------------------------------------------------------------------------
+   Opdracht: voeg !important toe in de `base` layer.
+
+   Oplossing (vervang het base-blok door):
+*/
+@layer base {
+  .btn {
+    background-color: steelblue !important;
+    color: white;
+  }
+}
+
+/*
+   Uitleg:
+   • Bij !important draait de layer-volgorde OM. Normaal wint de laatste
+     layer; met !important wint de EERSTE.
+   • `base` is de eerste layer in de volgorde, dus de !important-regel
+     daar wint van álles in `components` en `overrides` — zelfs van een
+     unlayered `gold` regel zonder !important.
+   • De knop wordt `steelblue`.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 5 — Twee !important regels
+   -----------------------------------------------------------------------------
+   Opdracht: voeg óók !important toe in `overrides`.
+
+   Oplossing:
+*/
+@layer overrides {
+  .btn {
+    background-color: mediumseagreen !important;
+  }
+}
+
+/*
+   Uitleg:
+   • Wanneer er meerdere !important-regels in verschillende layers staan,
+     geldt opnieuw: de EERSTE layer in de volgorde wint.
+   • `base` staat vóór `overrides`, dus `base !important` (steelblue)
+     wint nog steeds van `overrides !important` (mediumseagreen).
+   • Vuistregel: hoe "lager" (eerder gedeclareerd) een layer is, hoe
+     "sterker" zijn !important-regels zijn. Dat is precies omgekeerd
+     aan het normale gedrag.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Bonusopdracht — Bouw je eigen layer-stack
+   -----------------------------------------------------------------------------
+   Voorbeeldoplossing met drie layers waarbij elke layer een eigen
+   verantwoordelijkheid heeft.
+*/
+@layer base, components, overrides;
+
+@layer base {
+  .card {
+    /* basiskleur: alleen de achtergrond */
+    background-color: #f4f4ff;
+    color: #1a1a2e;
+  }
+}
+
+@layer components {
+  .card {
+    /* component-stijl: structuur en border */
+    border: 2px solid #7b6cf6;
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+}
+
+@layer overrides {
+  .card:hover {
+    /* hover-overrride: alleen interactie */
+    background-color: #ece7ff;
+    border-color: #5a4ad1;
+  }
+}
+
+/*
+   Uitleg:
+   • De drie layers hebben elk een duidelijke rol: base = look,
+     components = structuur, overrides = interactie/uitzonderingen.
+   • Doordat je per laag scheidt, kun je in DevTools (paneel "Styles")
+     duidelijk zien welke laag welke regel levert. Doorgestreepte
+     regels in DevTools tonen direct de cascade-volgorde.
+   • Voeg later gerust een vierde layer `theme` toe als je donker/licht
+     thema's wilt scheiden — dat schaalt mee zonder !important-oorlogen.
+*/

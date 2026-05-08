@@ -1,0 +1,253 @@
+/* =============================================================================
+   Chapter 04 — Layout (Flexbox & Grid) — SOLUTION SHEET
+   -----------------------------------------------------------------------------
+   Werkende oplossingen voor elke oefening, met uitleg waarom de regel doet
+   wat hij doet. Vergelijk met je eigen `style.css` om te zien waar je
+   afwijkt.
+   ============================================================================= */
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 1 — Flex basics
+   -----------------------------------------------------------------------------
+   Doel: logo links, knoppen rechts, in één regel.
+*/
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: #1e2237;
+  border-radius: 10px;
+  color: white;
+}
+
+.logo {
+  /* De truc: laat het logo de volledige overgebleven ruimte opvragen.
+     Daardoor worden alle items NA het logo naar rechts geduwd. */
+  margin-right: auto;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/*
+   Uitleg:
+   • `margin-right: auto` op één flex-item is dé één-regel oplossing voor
+     "duw alles na mij naar de andere kant". Geen `justify-content`-truc
+     met losse groepen of `space-between` (die werkt alleen netjes met
+     exact twee groepen items).
+   • `gap` regelt de afstand tussen de knoppen onderling — handiger dan
+     margins op individuele knoppen, omdat hij niet meedoet aan de
+     buitenrand.
+
+   Antwoord op de vraag:
+     `margin-*: auto` op één flex-item duwt de overige items naar de
+     andere kant zonder per item een margin te zetten.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 2 — flex: grow shrink basis
+   -----------------------------------------------------------------------------
+*/
+
+.flex-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.flex-card:nth-child(1) {
+  flex: 1 1 0;     /* groeit mee, basis = 0 */
+}
+
+.flex-card:nth-child(2) {
+  flex: 2 1 0;     /* groeit twee keer zo hard */
+}
+
+.flex-card:nth-child(3) {
+  flex: 1 1 200px; /* heeft een minimum-voet van 200px */
+}
+
+/*
+   Uitleg:
+   • `flex: <grow> <shrink> <basis>` —
+     - grow:   hoeveel van de OVERGEBLEVEN ruimte krijgt dit item?
+     - shrink: hoeveel mag dit item KRIMPEN als de container te krap wordt?
+     - basis:  startbreedte vóór grow/shrink wordt toegepast.
+   • Met `1 1 0` start een item op breedte 0 en deelt mee in de vrije ruimte
+     volgens grow-verhouding. Met `2 1 0` ernaast pakt kaart B 2/3 van de
+     ruimte, kaart A 1/3.
+   • Kaart C heeft `flex-basis: 200px` — die behoudt 200px als ondergrens
+     en krimpt het laatst.
+
+   Antwoord op de vraag:
+     `grow` verdeelt de ruimte die OVERBLIJFT na alle flex-basis-waardes.
+     Het is een verhouding, geen pixelwaarde.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 3 — Grid basics met named areas
+   -----------------------------------------------------------------------------
+*/
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+  gap: 0.5rem;
+  min-height: 280px;
+}
+
+.shell.header  { grid-area: header; }
+.shell.sidebar { grid-area: sidebar; }
+.shell.main    { grid-area: main; }
+.shell.footer  { grid-area: footer; }
+
+/*
+   Uitleg:
+   • `grid-template-areas` is leesbare ASCII-art. Elk woord is de naam
+     van een area; gelijke namen smelten samen tot één grote cel.
+   • `220px 1fr` betekent: eerste kolom altijd 220px (vaste sidebar),
+     tweede kolom pakt de rest. `auto 1fr auto` doet hetzelfde voor de
+     rijen — header/footer zo hoog als nodig, middenrij zo groot mogelijk.
+   • Met `grid-area: header` zeg je "deze div hoort thuis in de cel die
+     `header` heet". Volgorde in de HTML maakt nu niet uit — de grid
+     herschikt visueel.
+
+   Antwoord op de vraag:
+     `1fr` past zich aan de venstergrootte aan, een vaste px-waarde niet.
+     Op een breed scherm benut je extra ruimte; op een smal scherm krimpt
+     de mainkolom proportioneel mee in plaats van te overflowen.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 4 — Responsive cards zonder media queries
+   -----------------------------------------------------------------------------
+*/
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+/*
+   Uitleg:
+   • `repeat(auto-fit, minmax(220px, 1fr))` doet drie dingen tegelijk:
+     - kolommen zijn minstens 220px breed,
+     - mogen groeien tot een gelijk deel (1fr) van de overgebleven ruimte,
+     - en het AANTAL kolommen schaalt met de containerbreedte. Geen
+       media queries nodig.
+   • `auto-fit` versus `auto-fill`:
+     - auto-fit  → lege kolommen klappen in. Bij weinig kaarten worden
+       de aanwezige kaarten breder.
+     - auto-fill → lege kolommen blijven gereserveerd. Kaarten houden
+       hun min-breedte; je krijgt witte ruimte rechts.
+
+   Antwoord op de vraag:
+     Kies `auto-fit` als je wilt dat de bestaande items de hele breedte
+     vullen. Kies `auto-fill` als kaartbreedte belangrijker is dan
+     volledige opvulling (bv. een raster waar slots leeg mogen zijn).
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Oefening 5 — Centreren in beide systemen
+   -----------------------------------------------------------------------------
+*/
+
+.center-flex {
+  display: flex;
+  justify-content: center; /* horizontaal */
+  align-items: center;     /* verticaal */
+}
+
+.center-grid {
+  display: grid;
+  place-items: center;     /* shorthand voor align- + justify-items */
+}
+
+/*
+   Uitleg:
+   • Beide werken even goed voor één element. Verschil zit in de schaalbaar-
+     heid: `place-items: center` is één regel, flex heeft er twee nodig.
+   • Bij MEERDERE kinderen verschilt het gedrag: flex centreert items
+     ten opzichte van hun cross-as als rij; grid centreert IEDER kind in
+     zijn EIGEN cel.
+
+   Antwoord op de vraag:
+     Flex kies je als de items in een rij/kolom horen en je interactie
+     wilt tussen items (gap, ordering, wrap). Grid kies je als elk item
+     zelfstandig in zijn eigen cel zit en je een 2D-layout wilt.
+*/
+
+
+/* -----------------------------------------------------------------------------
+   Bonusopdracht — Holy grail layout
+   -----------------------------------------------------------------------------
+   Klassieke header/nav/main/aside/footer layout die ook op smal scherm werkt
+   zonder media query, dankzij grid-template-areas + minmax/clamp.
+*/
+
+.holy-grail {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 100vh;
+
+  /* Op brede schermen: drie kolommen.
+     Op smalle schermen: kolommen klappen via minmax(0, 1fr) + auto-fit
+     niet nodig — we gebruiken hier areas + media-query-loze kolomdef. */
+  grid-template-columns:
+    clamp(140px, 18vw, 220px)  /* nav: krimpt mee, maar stopt bij 140px */
+    1fr                        /* content: alle overgebleven ruimte */
+    clamp(160px, 20vw, 260px); /* aside: idem */
+
+  grid-template-rows: auto 1fr auto;
+
+  grid-template-areas:
+    "header  header  header"
+    "nav     content aside"
+    "footer  footer  footer";
+}
+
+.holy-grail > .header  { grid-area: header; }
+.holy-grail > .nav     { grid-area: nav; }
+.holy-grail > .content { grid-area: content; }
+.holy-grail > .aside   { grid-area: aside; }
+.holy-grail > .footer  { grid-area: footer; }
+
+/* Voor échte smalle schermen mag een media query alsnog;
+   areas omzetten naar één kolom is leesbaarder dan trucs verzinnen. */
+@media (max-width: 640px) {
+  .holy-grail {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "content"
+      "aside"
+      "footer";
+  }
+}
+
+/*
+   Uitleg:
+   • `clamp(min, preferred, max)` geeft een soepele kolombreedte met
+     onder- en bovengrens. Op 4K-schermen blijft de aside leesbaar
+     (max 260px), op kleine laptops krimpt hij netjes mee.
+   • De areas-truc maakt herordening een kwestie van de tekening
+     veranderen — geen `order`-properties of HTML-aanpassingen.
+
+   Antwoord op de vraag:
+     Met flexbox moet je voor deze layout meerdere geneste containers
+     bouwen (een rij rond [nav, content, aside], dan kolommen rondom
+     header/rij/footer). Met grid beschrijf je de eindvorm in één
+     declaratieve template — veel minder gepuzzel.
+*/
