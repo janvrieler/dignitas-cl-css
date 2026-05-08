@@ -7,6 +7,9 @@
     "serve:ch02": "npx live-server chapter-02-box-model --port=3002",
     "serve:ch03": "npx live-server chapter-03-css-animations --port=3003",
     "serve:ch04": "npx live-server chapter-04-layout --port=3004",
-    "slides": "cd slides && npm run dev"
+    "slides": "cd slides && npx -p @slidev/cli slidev"
+  },
+  "dependencies": {
+    "@dignitas/slidev-theme": "^0.0.0"
   }
 }

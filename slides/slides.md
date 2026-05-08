@@ -1,111 +1,111 @@
 ---
-theme: default
+theme: "@dignitas/slidev-theme"
 title: CSS Deep Dive
-layout: cover
-background: "#7B6CF6"
-fonts:
-  sans: Inter
-  mono: Fira Code
 ---
+
+::title::
+CSS Deep Dive
+
+::subtitle::
+Specificity, layers, box model, animations en layout
 
 <style>
-  :root {
-    --purple: #7B6CF6;
-    --purple-dark: #5A4FD6;
-    --purple-light: #9D94FA;
-  }
+.code-example {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9em;
+  background: var(--se-color-highlight);
+  color: var(--se-color-primary);
+  padding: 0.1em 0.4em;
+  border-radius: 0.25em;
+}
 
-  .slidev-layout {
-    background: var(--purple);
-    color: white;
-  }
+.score {
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  color: var(--se-color-primary);
+  background: color-mix(in srgb, var(--se-color-primary) 12%, transparent);
+  padding: 0.1em 0.5em;
+  border-radius: 0.3em;
+  letter-spacing: 0.05em;
+  margin-left: 0.4em;
+  white-space: nowrap;
+}
 
-  .slidev-layout h1,
-  .slidev-layout h2,
-  .slidev-layout h3 {
-    color: white;
-  }
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
 
-  .slidev-layout ul {
-    list-style: disc;
-  }
+.spec-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--se-color-highlight);
+  border-radius: 0.4rem;
+  border-left: 3px solid color-mix(in srgb, var(--se-color-primary) 50%, transparent);
+}
 
-  .slidev-layout ul li {
-    color: white;
-    margin-bottom: 0.5rem;
-  }
+.spec-row.win {
+  border-left-color: var(--se-color-primary);
+  border-left-width: 5px;
+  background: color-mix(in srgb, var(--se-color-primary) 14%, var(--se-color-highlight));
+}
 
-  .accent {
-    color: #c8c2ff;
-  }
+.spec-row .sel {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.95em;
+  color: var(--se-color-primary);
+  background: transparent;
+  padding: 0;
+}
 
-  .slide-title {
-    position: absolute;
-    left: 3rem;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 3rem;
-    font-weight: 700;
-  }
+.spec-row.opt {
+  grid-template-columns: auto 1fr;
+}
 
-  .slide-title::before {
-    content: '▶';
-    font-size: 2rem;
-    margin-right: 0.5rem;
-    color: white;
-  }
+.spec-row .opt-num {
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  color: var(--se-color-primary);
+  opacity: 0.6;
+  min-width: 1.4em;
+  text-align: center;
+}
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-  }
+.spec-score {
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--se-color-primary);
+  background: color-mix(in srgb, var(--se-color-primary) 14%, transparent);
+  padding: 0.15em 0.65em;
+  border-radius: 0.35em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
 
-  th {
-    background: #1a1a2e;
-    color: white;
-    padding: 0.5rem 1rem;
-    text-align: left;
-  }
+.spec-row .check {
+  color: var(--se-color-primary);
+  font-weight: 700;
+  margin-left: 0.4em;
+}
 
-  td {
-    background: rgba(0,0,0,0.15);
-    padding: 0.5rem 1rem;
-    color: white;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
+.slidev-layout table {
+  margin-top: 1rem;
+}
 
-  tr:nth-child(even) td {
-    background: rgba(0,0,0,0.25);
-  }
-
-  .code-example {
-    background: rgba(0,0,0,0.25);
-    border-radius: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.85rem;
-    display: inline-block;
-    margin: 0.1rem 0;
-  }
-
-  .score {
-    color: #c8c2ff;
-    font-family: 'Fira Code', monospace;
-    margin-left: 1rem;
-  }
+.slidev-layout th {
+  color: var(--se-color-primary);
+}
 </style>
-
-<div style="text-align: center; color: white;">
-  <p style="font-size: 1.2rem; margin-bottom: 0.5rem; opacity: 0.8;">Door: Jan Vrieler</p>
-  <h1 style="font-size: 4rem; font-weight: 700;">CSS Deep dive</h1>
-</div>
 
 ---
 
-<div class="slide-title">Inhoud</div>
-
-<div style="position: absolute; right: 10%; top: 50%; transform: translateY(-50%);">
+# Inhoud
 
 - Specificity
 - CSS layers
@@ -113,8 +113,6 @@ fonts:
 - CSS animations playground
 - Layout met Flexbox & Grid
 - Praktijkopdrachten per hoofdstuk
-
-</div>
 
 ---
 
@@ -129,33 +127,28 @@ fonts:
 - Chapter 4: <span class="code-example">/chapter-04-layout/</span>
 
 ---
+layout: section
+---
 
-# Chapter 1 - Specificity en CSS Layers
-
-- Theorie: specificity en de cascade
-- Verdieping: `!important` en de volgorde van layers
-- Praktijk: opdrachten in <span class="code-example">/chapter-01-css-layers/</span>
+# Chapter 1
+## Specificity & CSS Layers
 
 ---
 
-<div class="slide-title">Specificity</div>
-
-<div style="position: absolute; right: 5%; top: 15%; width: 55%;">
+# Specificity
 
 CSS bepaalt met een scoresysteem hoe specifiek een regel is.
 
 **id – class – type**
 
-<div style="margin: 1rem 0;">
-  <div><span class="code-example">#example {}</span> <span class="score">1-0-0</span></div>
-  <div><span class="code-example">.example {}</span> <span class="score">0-1-0</span></div>
-  <div><span class="code-example">div {}</span> <span class="score">0-0-1</span></div>
-  <div><span class="code-example">button.submit-btn[type=submit]:hover</span> <span class="score">0-3-1</span></div>
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">#example {}</code><span class="spec-score">1-0-0</span></div>
+  <div class="spec-row"><code class="sel">.example {}</code><span class="spec-score">0-1-0</span></div>
+  <div class="spec-row"><code class="sel">div {}</code><span class="spec-score">0-0-1</span></div>
+  <div class="spec-row"><code class="sel">button.submit-btn[type=submit]:hover</code><span class="spec-score">0-3-1</span></div>
 </div>
 
 Bij een gelijke score telt het _Cascading_ in **Cascading** Style Sheets: de regel die later staat, wint.
-
-</div>
 
 ---
 
@@ -168,11 +161,15 @@ Bij een gelijke score telt het _Cascading_ in **Cascading** Style Sheets: de reg
 
 Voorbeeld:
 
-- <span class="code-example">#app main .card button:hover</span>
-- Score: <span class="score">1-2-2</span>
-  - id: <span class="code-example">#app</span>
-  - class: <span class="code-example">.card</span> + <span class="code-example">:hover</span>
-  - type: <span class="code-example">main</span> + <span class="code-example">button</span>
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">#app main .card button:hover</code><span class="spec-score">1-2-2</span></div>
+</div>
+
+Opbouw:
+
+- id: <span class="code-example">#app</span>
+- class: <span class="code-example">.card</span> + <span class="code-example">:hover</span>
+- type: <span class="code-example">main</span> + <span class="code-example">button</span>
 
 ---
 
@@ -180,10 +177,10 @@ Voorbeeld:
 
 - Een selector met een id zoals `#example {}` krijgt een 1 in de id-kolom
 
-<div style="margin: 1.5rem 0;">
-  <div><span class="code-example">#example</span> <span class="score">1-0-0</span></div>
-  <div style="margin-top: 0.5rem;"><span class="code-example">button#submit-btn</span> <span class="score">1-0-1</span></div>
-  <div style="margin-top: 0.5rem;"><span class="code-example">#app #submit-btn</span> <span class="score">2-0-0</span></div>
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">#example</code><span class="spec-score">1-0-0</span></div>
+  <div class="spec-row"><code class="sel">button#submit-btn</code><span class="spec-score">1-0-1</span></div>
+  <div class="spec-row"><code class="sel">#app #submit-btn</code><span class="spec-score">2-0-0</span></div>
 </div>
 
 ---
@@ -238,95 +235,89 @@ HTML:
 
 CSS:
 
-<div><span class="code-example">button.btn { color: white; }</span> <span class="score">0-1-1</span></div>
-<div><span class="code-example">#save { color: yellow; }</span> <span class="score">1-0-0</span></div>
-<div><span class="code-example">button[data-state="ready"] { color: cyan; }</span> <span class="score">0-1-1</span></div>
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">button.btn { color: white; }</code><span class="spec-score">0-1-1</span></div>
+  <div class="spec-row win"><code class="sel">#save { color: yellow; }</code><span class="spec-score">1-0-0</span></div>
+  <div class="spec-row"><code class="sel">button[data-state="ready"] { color: cyan; }</code><span class="spec-score">0-1-1</span></div>
+</div>
 
-Uitkomst:
-
-- <span class="code-example">#save</span> wint, omdat de id-kolom hoger is
+Uitkomst: <span class="code-example">#save</span> wint, omdat de id-kolom hoger is
 
 ---
 
-# Vraag 1: Welke is het meest specifiek?
+# Vraag 1 — Welke is het meest specifiek?
 
-<br>
-
-1. `p`
-2. `.note`
-3. `#note`
-4. `p.note`
+<div class="spec-list">
+  <div class="spec-row opt"><span class="opt-num">1</span><code class="sel">p</code></div>
+  <div class="spec-row opt"><span class="opt-num">2</span><code class="sel">.note</code></div>
+  <div class="spec-row opt"><span class="opt-num">3</span><code class="sel">#note</code></div>
+  <div class="spec-row opt"><span class="opt-num">4</span><code class="sel">p.note</code></div>
+</div>
 
 ---
 
 # Antwoord 1
 
-<br>
-
-| Selector | Specificity |     |
-| -------- | ----------- | --- |
-| `p`      | 0-0-1       |     |
-| `.note`  | 0-1-0       |     |
-| `#note`  | **1-0-0**   | ✓   |
-| `p.note` | 0-1-1       |     |
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">p</code><span class="spec-score">0-0-1</span></div>
+  <div class="spec-row"><code class="sel">.note</code><span class="spec-score">0-1-0</span></div>
+  <div class="spec-row win"><code class="sel">#note</code><span class="spec-score">1-0-0 <span class="check">✓</span></span></div>
+  <div class="spec-row"><code class="sel">p.note</code><span class="spec-score">0-1-1</span></div>
+</div>
 
 Een id-selector wint altijd van class- en type-selectors
 
 ---
 
-# Vraag 2: Welke is het meest specifiek?
+# Vraag 2 — Welke is het meest specifiek?
 
-<br>
-
-1. `.card .title`
-2. `div.card .title`
-3. `.card div.title`
-4. `div.footer button[type="submit"]`
+<div class="spec-list">
+  <div class="spec-row opt"><span class="opt-num">1</span><code class="sel">.card .title</code></div>
+  <div class="spec-row opt"><span class="opt-num">2</span><code class="sel">div.card .title</code></div>
+  <div class="spec-row opt"><span class="opt-num">3</span><code class="sel">.card div.title</code></div>
+  <div class="spec-row opt"><span class="opt-num">4</span><code class="sel">div.footer button[type="submit"]</code></div>
+</div>
 
 ---
 
 # Antwoord 2
 
-<br>
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">.card .title</code><span class="spec-score">0-2-0</span></div>
+  <div class="spec-row"><code class="sel">div.card .title</code><span class="spec-score">0-2-1</span></div>
+  <div class="spec-row"><code class="sel">.card div.title</code><span class="spec-score">0-2-1</span></div>
+  <div class="spec-row win"><code class="sel">div.footer button[type="submit"]</code><span class="spec-score">0-2-2 <span class="check">✓</span></span></div>
+</div>
 
-| Selector                           | Specificity |     |
-| ---------------------------------- | ----------- | --- |
-| `.card .title`                     | 0-2-0       |     |
-| `div.card .title`                  | 0-2-1       |     |
-| `.card div.title`                  | 0-2-1       |     |
-| `div.footer button[type="submit"]` | **0-2-2**   | ✓   |
-
-`div.footer` = 0-1-1, `button[type="submit"]` = 0-1-1 → samen 0-2-2
+<span class="code-example">div.footer</span> = 0-1-1, <span class="code-example">button[type="submit"]</span> = 0-1-1 → samen 0-2-2
 
 ---
 
-# Vraag 3: Welke is het meest specifiek?
+# Vraag 3 — Welke is het meest specifiek?
 
-<br>
-
-1. `#app .panel[data-state="open"] .btn:hover`
-2. `#app .panel .btn.primary:hover`
-3. `.panel#app [data-state="open"] .btn:hover`
-4. `#app .panel[data-state="open"] button.btn:hover`
+<div class="spec-list">
+  <div class="spec-row opt"><span class="opt-num">1</span><code class="sel">#app .panel[data-state="open"] .btn:hover</code></div>
+  <div class="spec-row opt"><span class="opt-num">2</span><code class="sel">#app .panel .btn.primary:hover</code></div>
+  <div class="spec-row opt"><span class="opt-num">3</span><code class="sel">.panel#app [data-state="open"] .btn:hover</code></div>
+  <div class="spec-row opt"><span class="opt-num">4</span><code class="sel">#app .panel[data-state="open"] button.btn:hover</code></div>
+</div>
 
 ---
 
 # Antwoord 3
 
-<br>
+<div class="spec-list">
+  <div class="spec-row"><code class="sel">#app .panel[data-state="open"] .btn:hover</code><span class="spec-score">1-4-0</span></div>
+  <div class="spec-row"><code class="sel">#app .panel .btn.primary:hover</code><span class="spec-score">1-4-0</span></div>
+  <div class="spec-row"><code class="sel">.panel#app [data-state="open"] .btn:hover</code><span class="spec-score">1-4-0</span></div>
+  <div class="spec-row win"><code class="sel">#app .panel[data-state="open"] button.btn:hover</code><span class="spec-score">1-4-1 <span class="check">✓</span></span></div>
+</div>
 
-| Selector                                          | Specificity |     |
-| ------------------------------------------------- | ----------- | --- |
-| `#app .panel[data-state="open"] .btn:hover`       | 1-4-0       |     |
-| `#app .panel .btn.primary:hover`                  | 1-4-0       |     |
-| `.panel#app [data-state="open"] .btn:hover`       | 1-4-0       |     |
-| `#app .panel[data-state="open"] button.btn:hover` | **1-4-1**   | ✓   |
-
-`button` voegt een extra type-selector toe: 0-0-1
+<span class="code-example">button</span> voegt een extra type-selector toe: <span class="score">0-0-1</span>
 
 ---
 
-# !Important
+# !important
 
 - De eerste regel van `!important`: **gebruik het niet**
 - `!important` zet alle andere selectors opzij
@@ -335,30 +326,17 @@ Een id-selector wint altijd van class- en type-selectors
 
 ---
 
-# Cascade-beslisboom
+# CSS layers — origins
 
-Loop bij een conflict tussen twee regels deze volgorde af:
+CSS-regels komen uit drie bronnen:
 
-1. Heeft één van de regels <span class="code-example">!important</span> en de ander niet?
-2. Komt één van de regels uit een origin of layer met hogere prioriteit?
-3. Heeft één van de regels een hogere specificity?
-4. Zo niet, dan wint de regel die later in de stylesheet staat
-
-Tip bij debuggen:
-
-- In DevTools lees je van boven naar beneden, maar beslis van grof naar fijn: origin → layer → importance → specificity → volgorde in de code
+- **User-agent** — standaard styling van de browser
+- **Author** — styling die jij als developer schrijft
+- **User** — styling die de gebruiker zelf instelt
 
 ---
 
-# CSS layers — origins
-
-CSS-regels komen uit drie verschillende bronnen (origins):
-
-- **User-agent stylesheets** — de standaard styling van de browser (verschilt per browser)
-- **Author stylesheets** — de styling die jij als developer schrijft
-- **User stylesheets** — styling die de gebruiker zelf instelt via de browser
-
-<br>
+# Origin precedence — de built-in layers
 
 | Precedence (low → high) | Origin                  | Importance |
 | ----------------------- | ----------------------- | ---------- |
@@ -370,6 +348,8 @@ CSS-regels komen uit drie verschillende bronnen (origins):
 | 6                       | user                    | !important |
 | 7                       | user-agent (browser)    | !important |
 | 8                       | CSS transitions         | —          |
+
+**Normal:** author wint, zodat je überhaupt kunt stylen. **`!important`:** user-agent wint, zodat accessibility-regels niet te overschrijven zijn.
 
 ---
 
@@ -400,35 +380,32 @@ Wat hoort waar:
 - <span class="code-example">overrides</span>: tijdelijke of pagina-specifieke uitzonderingen
 
 ---
+layout: section
+---
 
-<div class="slide-title" style="font-size: 2.5rem;">Even spelen</div>
+# Even spelen
 
-<div style="position: absolute; left: 40%; top: 30%; width: 55%;">
-
-- Werk in map <span class="code-example">chapter-01-css-layers</span>
-
-</div>
+Werk in map <span class="code-example">chapter-01-css-layers</span>
 
 ---
 
-# Layers — nabespreking
+# Cascade — beslisvolgorde
 
-- Volgorde bij een conflict: **importance → layer → specificity → volgorde in de code**
-- Normaal wint de layer die je als laatste declareert
-- Bij <span class="code-example">!important</span> draait die volgorde om
-- CSS zonder <span class="code-example">@layer</span> wint altijd van CSS in een layer
+Bij twee conflicterende regels: **importance → layer → specificity → volgorde**
 
-Vuistregel:
+1. <span class="code-example">!important</span> wint van normaal — bij twee `!important`s draait de layer-volgorde om
+2. Latere layer wint; CSS zonder <span class="code-example">@layer</span> wint altijd van CSS in een layer
+3. Hoogste specificity wint binnen dezelfde layer
+4. Anders: wat later in de stylesheet staat, wint
 
-- Spreek één volgorde af (bijv. <span class="code-example">@layer reset, base, components, utilities, overrides;</span>) en houd je eraan
+Tip: in DevTools beslis van grof naar fijn — origin → layer → importance → specificity → volgorde
 
 ---
+layout: section
+---
 
-# Chapter 2 - Box Model
-
-- Theorie: content-box vs border-box
-- Praktijk: visuele vergelijking met sliders
-- Opdrachten in <span class="code-example">/chapter-02-box-model/</span>
+# Chapter 2
+## Box Model
 
 ---
 
@@ -483,14 +460,12 @@ Bij <span class="code-example">border-box</span>:
 - content width = 240 - 20 - 20 - 6 - 6 = <span class="code-example">188px</span>
 
 ---
+layout: section
+---
 
-<div class="slide-title" style="font-size: 2.5rem;">Even spelen</div>
+# Even spelen
 
-<div style="position: absolute; left: 40%; top: 30%; width: 55%;">
-
-- Werk in map <span class="code-example">chapter-02-box-model</span>
-
-</div>
+Werk in map <span class="code-example">chapter-02-box-model</span>
 
 ---
 
@@ -507,39 +482,25 @@ Vuistregel:
 
 ---
 
-# Waarom afwijken van de default?
+# Waarom border-box?
 
-- `content-box` is de standaard om historische redenen (CSS1, 1996), niet omdat het prettiger werkt
-- Met `border-box` blijft de buitenmaat voorspelbaar: een kolom van `320px` is écht `320px`, ook mét padding en border
-- Grids, flexbox en percentage-breedtes rekenen op die buitenmaat — `content-box` valt om zodra je padding toevoegt
-- Frameworks als Bootstrap en Tailwind zetten dit standaard al om: de praktijk volgt hen, niet de spec
+- `content-box` is de default om historische redenen (CSS1, 1996) — niet omdat het prettiger werkt
+- Met `border-box` is de buitenmaat voorspelbaar: een kolom van `320px` is écht `320px`, ook mét padding en border
+- Cards, grid-kolommen en percentage-breedtes klappen om bij `content-box` zodra je padding toevoegt
+- Tailwind, Bootstrap en de meeste resets zetten dit standaard al om
+
+Vuistregel: gebruik <span class="code-example">border-box</span>; kies <span class="code-example">content-box</span> alleen bewust.
+
+---
+layout: section
+---
+
+# Chapter 3
+## CSS Animations
 
 ---
 
-# Box model in echte layouts
-
-Wat gaat er vaak mis zonder duidelijke keuze?
-
-- Cards die onverwacht breder worden door extra padding
-- Grid-kolommen die net naast de container vallen
-- Buttons die ondanks dezelfde `width` toch verschillend breed lijken
-
-Praktische regel:
-
-- Gebruik <span class="code-example">border-box</span> als default
-- Gebruik <span class="code-example">content-box</span> alleen wanneer je er bewust voor kiest
-
----
-
-# Chapter 3 - CSS Animations
-
-- Theorie: animation vs transition
-- Praktijk: keyframes, timing, fill-mode en play-state
-- Opdrachten in <span class="code-example">/chapter-03-css-animations/</span>
-
----
-
-# Intro - CSS Animations
+# Animation vs transition
 
 - <span class="code-example">transition</span>: reageert op een verandering van state (hover, focus, een class wisselen)
 - <span class="code-example">animation</span>: draait zelfstandig op basis van keyframes
@@ -560,13 +521,13 @@ Voorbeeld:
 
 Volgorde:
 
-1. name -> <span class="code-example">floatUpDown</span>
-2. duration -> <span class="code-example">1.6s</span>
-3. timing-function -> <span class="code-example">ease-in-out</span>
-4. delay -> <span class="code-example">0s</span>
-5. iteration-count -> <span class="code-example">infinite</span>
-6. direction -> <span class="code-example">alternate</span>
-7. fill-mode -> <span class="code-example">both</span>
+1. name → <span class="code-example">floatUpDown</span>
+2. duration → <span class="code-example">1.6s</span>
+3. timing-function → <span class="code-example">ease-in-out</span>
+4. delay → <span class="code-example">0s</span>
+5. iteration-count → <span class="code-example">infinite</span>
+6. direction → <span class="code-example">alternate</span>
+7. fill-mode → <span class="code-example">both</span>
 
 ---
 
@@ -582,35 +543,31 @@ Volgorde:
 
 ---
 
-# Animaties aanpassen in DevTools
+# Animaties live aanpassen in DevTools
 
-Je kunt animaties live in de browser bijstellen, zonder steeds je code aan te passen en te herladen.
+Open het Animations-paneel:
 
-Waar vind je het:
-
-- **Chrome/Edge:** DevTools → ⋮ menu → _More tools_ → **Animations**
+- **Chrome/Edge:** DevTools → ⋮ → _More tools_ → **Animations**
 - **Firefox:** Inspector → tabblad **Animations**
 
-Wat je ermee kan:
+Wat je kunt doen:
 
-- Een animatie **pauzeren** en frame voor frame doorlopen
-- De **snelheid** vertragen naar 25% of 10% — zo zie je beter hoe de easing loopt
-- Door de **tijdlijn** slepen om een specifiek moment te bekijken
-- Een **`cubic-bezier()`** aanpassen via het curve-icoontje in het Styles-paneel
-- `animation-duration`, `delay` en `iteration-count` direct in Styles wijzigen — je ziet het effect meteen
+- Pauzeren en frame voor frame doorlopen
+- Snelheid op 25% of 10% — easing wordt zichtbaar
+- `cubic-bezier()` aanpassen via het curve-icoon in Styles
+- `duration`, `delay`, `iteration-count` direct wijzigen
 
-**Tip:** zet de snelheid eerst op 25% terwijl je de easing afstelt. Wat op die snelheid lekker loopt, voelt op normale snelheid vaak strak.
+**Tip:** stel de easing af op 25%-snelheid. Wat dáár soepel loopt, voelt op normale snelheid strak.
 
 ---
+layout: section
+---
 
-<div class="slide-title" style="font-size: 2.5rem;">Even spelen</div>
+# Even spelen
 
-<div style="position: absolute; left: 40%; top: 30%; width: 55%;">
+Werk in map <span class="code-example">chapter-03-css-animations</span>
 
-- Werk in map <span class="code-example">chapter-03-css-animations</span>
-- Open DevTools → Animations-paneel en pas een lopende animatie live aan
-
-</div>
+Open DevTools → Animations-paneel en pas een lopende animatie live aan
 
 ---
 
@@ -623,25 +580,22 @@ Wat je ermee kan:
 - De UI blijft begrijpelijk zonder animatie
 
 ---
+layout: section
+---
 
-# Chapter 4 - Layout (Flexbox & Grid)
-
-- Theorie: wanneer Flexbox, wanneer Grid
-- Verdieping: `flex: grow shrink basis`, `grid-template-areas`, `auto-fit`
-- Praktijk: opdrachten in <span class="code-example">/chapter-04-layout/</span>
+# Chapter 4
+## Layout — Flexbox & Grid
 
 ---
 
 # Flexbox vs Grid
 
-| Kies                | Wanneer                                         | Voorbeeld                          |
-| ------------------- | ----------------------------------------------- | ---------------------------------- |
-| **Flexbox**         | Eén richting (rij óf kolom), inhoud is leidend  | Toolbar, navigatie, knoppenrij     |
-| **Grid**            | Twee richtingen, layout is leidend              | Page-shell, dashboards, card-grids |
+| Kies        | Wanneer                                        | Voorbeeld                          |
+| ----------- | ---------------------------------------------- | ---------------------------------- |
+| **Flexbox** | Eén richting (rij óf kolom), inhoud is leidend | Toolbar, navigatie, knoppenrij     |
+| **Grid**    | Twee richtingen, layout is leidend             | Page-shell, dashboards, card-grids |
 
-- Flex denkt in **één rij of één kolom** tegelijk
-- Grid denkt in **rijen én kolommen** tegelijk
-- Ze sluiten elkaar niet uit — een grid-cel kan een flex-container zijn, en omgekeerd
+Ze sluiten elkaar niet uit — een grid-cel kan een flex-container zijn, en omgekeerd.
 
 ---
 
@@ -669,9 +623,9 @@ Veelgebruikte waarden:
   grid-template-columns: 220px 1fr;
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    'header header'
-    'sidebar main'
-    'footer footer';
+    "header header"
+    "sidebar main"
+    "footer footer";
 }
 ```
 
@@ -698,14 +652,12 @@ Veelgebruikte waarden:
 Resultaat: één regel CSS vervangt drie media queries.
 
 ---
+layout: section
+---
 
-<div class="slide-title" style="font-size: 2.5rem;">Even spelen</div>
+# Even spelen
 
-<div style="position: absolute; left: 40%; top: 30%; width: 55%;">
-
-- Werk in map <span class="code-example">chapter-04-layout</span>
-
-</div>
+Werk in map <span class="code-example">chapter-04-layout</span>
 
 ---
 
@@ -716,3 +668,12 @@ Resultaat: één regel CSS vervangt drie media queries.
 - `1fr` verdeelt vrije ruimte; `auto` past zich aan de inhoud aan
 - Probeer `auto-fit` + `minmax()` voordat je een media query schrijft
 - Named areas maken complexe layouts leesbaarder dan losse `grid-column` / `grid-row` regels
+
+---
+layout: center
+class: text-center
+---
+
+# Bedankt!
+
+<div class="text-primary text-2xl mt-4">Vragen? Laten we ze samen doornemen.</div>
